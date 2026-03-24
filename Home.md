@@ -1,51 +1,57 @@
-# MedGuide-ROS: Autonomous Multi-Room Hospital Delivery System
+# MedGuide-ROS: Autonomous Hospital Delivery System
 
-## System Overview
+<div align="center">
+  <img src="images/hero_robot.png" alt="MedGuide-ROS Hero" width="80%">
+  <br>
+  <p><b>A highly reliable, multi-room autonomous mobile robot (AMR) platform built on ROS2.</b></p>
+  
+  [![ROS2](https://img.shields.io/badge/ROS2-Humble-22314E?logo=ros&logoColor=white)](https://docs.ros.org/en/humble/)
+  [![Nav2](https://img.shields.io/badge/Nav2-Stack-green?logo=robotics)](https://navigation.ros.org/)
+  [![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](https://python.org)
+</div>
 
-MedGuide-ROS is an autonomous mobile robot (AMR) system engineered for highly repeatable supply delivery operations within constrained hospital environments. Built upon ROS2 Humble, the Navigation2 (Nav2) stack, and Gazebo, this platform provides a comprehensive end-to-end solution. It encompasses a simulated hospital environment, a multi-layer autonomy orchestrator, and a statistical research framework.
+---
 
-The primary objective of this project is to eliminate the friction of intra-facility medical supply transport by providing a completely autonomous, collision-free, and highly observable robotics platform capable of complex multi-room dispatch.
+## 📖 Project Overview
 
-## Key Subsystems
+**MedGuide-ROS** is an advanced autonomous robotics framework meticulously engineered for repeatable, collision-free supply delivery within constrained hospital environments. Leveraging the modern ROS2 Humble middleware and the Navigation2 (Nav2) stack, the system orchestrates complex multi-room dispatch missions with a strong emphasis on reliability, observability, and safety.
 
-- **Precision Navigation**: Advanced Dynamic Window Approach (DWB) local planning optimized for narrow hospital corridors, powered by the Nav2 stack.
-- **Multi-Layer Safety Engineering**: Independent LiDAR-based cone-filtering obstacle detection that bypasses the navigation stack for instantaneous emergency stops.
-- **Command Console**: A PyQt5 dashboard providing real-time telemetry, mode switching, and direct teleoperation override.
-- **Automated Analytics**: Built-in N-trial experimentation run-loops with comprehensive CSV telemetry logging and Python-based statistical analysis tools.
-- **Decoupled Architecture**: Clean separation of concerns across a 3-layer architecture (UI, Orchestration, Functional Robotics) interconnected via custom ROS2 interfaces.
+This project was developed both as a functional delivery prototype and a **statistical research framework** to evaluate how local planner parameters (like Dynamic Window Approach limits) and costmap inflations influence mission success rates in dynamically changing indoor spaces.
 
-## High-Level Architecture
+### Real-World Use Case
 
-MedGuide-ROS utilizes a strict, three-layer decoupling of logic to ensure flexibility and system resilience:
+In crowded medical facilities, nursing staff spend significant hours transporting medications, lab samples, and sterile supplies between pharmacies and patient rooms. MedGuide-ROS abstracts this logistical friction. Through its intuitive PyQt5 Dashboard, a hospital operator can dispatch the robot to sequential target rooms (e.g., Dock → Room A → Room B → Room C), allowing the robot to navigate narrow corridors avoiding moving personnel and medical equipment entirely autonomously.
 
-1. **Dashboard Control Layer**: Provides human operators with a tactical view of the robot’s health and mission progress, fully abstracted from the underlying ROS2 nodes.
-2. **Orchestration Layer**: A robust Finite State Machine (`experiment_orchestrator`) that manages the system lifecycle.
-3. **Functional Robotics Layer**: The execution backbone consisting of specialized ROS2 nodes for path scheduling, local planning, and collision mitigation.
+### ✨ Key Features
 
-```mermaid
-graph TD
-    A[PyQt5 Dashboard] <-->|SetMode.srv / Telemetry| B(Experiment Orchestrator FSM)
-    B <-->|Lifecycle Mgmt| C{Nav2 Stack}
-    C <-->|Sensors / Odometry| D[TurtleBot3 Hardware / Gazebo]
-    E[LiDAR Safety Layer] -->|/emergency_stop| F[Mission Scheduler]
-    F -->|NavigateToPose| C
-```
+- **Multi-Room Mission Sequencing**: High-level Finite State Machine (HFSM) allowing the robot to accept a queue of waypoints and execute them sequentially.
+- **Parametric Cone LiDAR Safety**: A dedicated, ultra-low latency safety node that directly filters raw `LaserScan` data to execute immediate E-Stops, bypassing the navigation stack completely.
+- **Automated Experimentation Framework**: Built-in 40-trial batch runner with CSV telemetry logging, enabling statistical analysis of path efficiency and completion rates.
+- **Sci-Fi Command Dashboard**: An asynchronous PyQt5 UI providing live telemetry, system health diagnostics, and direct teleoperation override.
+- **Sim-to-Real Ready**: Seamless zero-code transition from Gazebo simulation to physical TurtleBot3 hardware using dynamic parameter loading.
 
-## Documentation Directory
+### Target Users
 
-The documentation is divided into the following key sections for deep-dive technical coverage:
+- **Robotics Researchers** analyzing the statistical impact of `nav2_params` on dynamic obstacle avoidance.
+- **Hospital Logistics Teams** looking for a highly decoupled, extensible AMR delivery baseline.
+- **ROS2 Developers** seeking a production-grade template demonstrating strict separation of UI, Orchestration, and Functional Robotics logic.
 
-- **[Getting Started & Repository Layout](1.1-getting-started-and-repository-layout.md)**: Installation, building with the `colcon` build system, and running the initialization scripts.
-- **[System Architecture & Node Graph](1.2-system-architecture-and-node-graph.md)**: Detailed analysis of the Finite State Machine and communication middleware.
-- **[Custom ROS2 Interfaces](2-custom-ros2-interfaces-(medguide_msgs).md)**: Technical reference for system state messages and orchestration services.
-- **[Core Nodes](3-core-nodes-(medguide_robot).md)**: Implementation details for the orchestrator, scheduler, and safety nodes.
-- **[Dashboard GUI](4-dashboard-(pyqt5-gui).md)**: Architecture of the PyQt5 asynchronous GUI bridging user commands to ROS2 topics.
-- **[Navigation Stack & Configuration](5-navigation-stack-and-configuration.md)**: Tuning parameters for AMCL, DWB, and costmaps.
-- **[Experimentation Framework](7-experimentation-framework.md)**: Methodology for running batch trials and analyzing the resulting experimental data.
-- **[Real Robot Deployment](9-real-robot-deployment.md)**: Guidelines and parameter differences for Sim-to-Real transfer using physical TurtleBot3 hardware.
+---
 
-## Additional Resources
+## 🗺️ Documentation Directory
 
-For more detailed historical context, original specifications, and comprehensive deep dives, please refer to the extensive auto-generated documentation via DeepWiki:
+Welcome to the MedGuide-ROS Wiki. Navigate to the pages below for deep-dive technical documentation:
 
-[DeepWiki Documentation: Medguide_ROS](https://deepwiki.com/Sentrix-wiz/Medguide_ROS/1-medguide-ros)
+| Section | Description |
+| :--- | :--- |
+| **[Installation](Installation.md)** | Step-by-step guide to cloning, building, and sourcing the workspace on Ubuntu 22.04. |
+| **[Architecture](Architecture.md)** | Deep dive into the 3-layer system design, FSM orchestrator, and ROS2 node graphs. |
+| **[Usage](Usage.md)** | How to launch the stack, operate the Sci-Fi Dashboard, and trigger automated missions. |
+| **[Modules & Interfaces](Modules.md)** | Explanation of folder structure, core nodes (`medguide_robot`), and custom messages (`medguide_msgs`). |
+| **[Hardware Integration](Hardware.md)** | Sim-to-Real transfer methodology, network requirements, and TurtleBot3 Burger setup. |
+| **[Troubleshooting](Troubleshooting.md)** | Solutions to common ROS2 Domain ID conflicts, Nav2 timeouts, and GUI threading issues. |
+| **[Contributing](Contributing.md)** | Guidelines for extending the state machine or adding new UI panels. |
+
+---
+
+*For historical context and original deep-dive component logs, visit the [DeepWiki Reference Reference](https://deepwiki.com/Sentrix-wiz/Medguide_ROS/).*
