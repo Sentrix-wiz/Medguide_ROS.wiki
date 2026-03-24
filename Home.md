@@ -1,6 +1,3 @@
-<div align="center">
-  <img src="https://github.com/Sentrix-wiz/Medguide_ROS/raw/ac05bb27/docs/images/gazebo_hospital.png" alt="MedGuide-ROS" width="100%">
-
   # 🤖 MedGuide-ROS
 
   **Autonomous Multi-Room Hospital Delivery System via ROS2 & Nav2**
